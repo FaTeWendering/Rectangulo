@@ -36,15 +36,9 @@ class MainActivity : AppCompatActivity() {
         btnCalcular = findViewById(R.id.btnCalcular)
         btnLimpiar = findViewById(R.id.btnLimpiar)
 
-        btnCalcular.setOnClickListener {
-            calcularResultados()
-        }
-        btnLimpiar.setOnClickListener {
-            limpiar()
-        }
     }
 
-    private fun calcularResultados() {
+    public fun calcularResultados(view: View) {
         val b = etxBase.text.toString().toDoubleOrNull() ?: 0.0
         val h = etxAltura.text.toString().toDoubleOrNull() ?: 0.0
 
@@ -54,7 +48,7 @@ class MainActivity : AppCompatActivity() {
         txvArea.text = "Area: $area"
         txvPeri.text = "Perimetro: $peri"
     }
-    private fun limpiar(){
+    public fun limpiar(view: View){
         etxBase.text.clear()
         etxAltura.text.clear()
         txvArea.text = "Area: "
